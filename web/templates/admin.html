@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard – IoTRootics</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div style="background:#081421; padding:15px 30px; display:flex; justify-content:space-between; align-items:center;">
+    <h2>IoTRootics – Admin Dashboard</h2>
+    <a href="/logout" style="color:#00b4d8; text-decoration:none; font-weight:bold;">
+        Logout
+    </a>
+</div>
+
+<!-- DASHBOARD CONTENT -->
+<div style="padding:40px;">
+
+    <h3>Student Enquiries</h3>
+
+    {% if data|length == 0 %}
+        <p>No enquiries yet.</p>
+    {% else %}
+
+    <table border="1" cellpadding="12" cellspacing="0"
+           style="width:100%; background:white; color:black; border-collapse:collapse; margin-top:20px;">
+        <tr style="background:#00b4d8;">
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Course</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
